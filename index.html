@@ -471,6 +471,71 @@
     .result .num { font-family: var(--display); font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
     .result .who { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ink); margin-top: 10px; }
     .result p { font-size: 14px; color: var(--ink-soft); margin-top: 2px; line-height: 1.5; }
+    /* ── CTAs + GUARANTEE LINE ── */
+    .cta-block { text-align: center; margin: 0 0 48px; }
+    .cta-block .hero-cta { margin-top: 0; }
+    .cta-guarantee { font-family: var(--body); font-size: 13px; color: var(--ink-muted); margin-top: 10px; text-align: center; }
+    .buy-card .cta-guarantee { margin-top: 12px; }
+    .buy-card .cta-guarantee + .buy-footnote { margin-top: 4px; }
+    .stats-note { font-family: var(--body); font-size: 14px; color: var(--ink-muted); max-width: 520px; margin: 20px auto 0; text-align: center; }
+    .math-line { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.015em; color: var(--ink); text-align: center; line-height: 1.3; margin: 36px 0 24px; }
+
+    /* ── GUARANTEE BLOCK (buy section) ── */
+    .buy-section .guarantee { margin: 0 auto 32px; }
+    .guarantee p a { text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ── OFFER STACK ── */
+    .price-row { flex-direction: column; align-items: center; gap: 4px; }
+    .includes { display: flex; width: 100%; align-items: stretch; text-align: left; }
+    .includes li { padding: 7px 0; }
+
+    /* ── PROOF CARDS ── */
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 840px; margin: 0 auto; text-align: left; }
+    .proof-card { background: var(--bg-card); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .proof-shot { aspect-ratio: 4 / 5; background: var(--bg); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; }
+    .proof-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .proof-shot.is-placeholder { margin: 12px; border: 2px dashed var(--ink-faint); border-radius: 8px; font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); text-align: center; padding: 12px; }
+    .proof-body { padding: 18px; }
+    .proof-who { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ink); }
+    .proof-num { font-family: var(--display); font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; margin-top: 6px; }
+    .proof-meta { font-size: 14px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+    .ph { color: var(--accent); }
+
+    /* ── FAQ (native details/summary accordions) ── */
+    .faq { max-width: 680px; margin: 0 auto; text-align: left; }
+    .faq details { border-bottom: 1px solid var(--hairline); }
+    .faq summary {
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 20px 0; font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.015em; color: var(--ink);
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+    .faq-icon { flex-shrink: 0; font-weight: 500; font-size: 22px; line-height: 1; color: var(--ink-muted); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .faq details[open] .faq-icon { transform: rotate(45deg); }
+    .faq details p { padding: 0 0 20px; font-size: 16px; color: var(--ink-soft); max-width: 620px; }
+    .faq details p a { text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ── STICKY BUY BAR (mobile only) ── */
+    .sticky-buy { display: none; }
+    @media (max-width: 767px) {
+      .sticky-buy {
+        display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: rgba(250, 250, 246, 0.96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        border-top: 1px solid var(--hairline);
+        padding: 10px 16px calc(8px + env(safe-area-inset-bottom));
+        text-align: center;
+      }
+      .sticky-buy .hero-cta { margin-top: 0; width: 100%; justify-content: center; padding: 14px 20px; }
+      .sticky-buy .cta-guarantee { margin-top: 5px; font-size: 12px; }
+      body { padding-bottom: 96px; }
+      .sticky-buy { transition: transform 0.3s ease, visibility 0s; }
+      .sticky-buy.is-hidden { transform: translateY(110%); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
+    }
+
+    @media (max-width: 640px) {
+      .proof-grid { grid-template-columns: 1fr; max-width: 360px; }
+    }
+
     @media (max-width: 640px) {
       .hero-mockup { max-width: 280px; }
       .stats-row { gap: 18px 28px; }
@@ -510,7 +575,7 @@
   <!-- ── HERO ── -->
   <main>
     <div class="hero">
-      <h1>Your first 10,000 followers, mapped out.</h1>
+      <h1>The 24-page system that takes a brand-new account to 10,000 followers.</h1>
     </div>
 
     <picture>
@@ -522,13 +587,15 @@
       <p class="lead lead-big">
         A <strong>24-page</strong> playbook, zero filler, with the exact system for taking a brand new account from zero to <strong>10,000 followers</strong>.
       </p>
-      <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy">Get the Playbook <span class="arrow">&rarr;</span></a>
+      <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="hero">Get Instant Access &mdash; $27</a>
+      <p class="cta-guarantee">30-day money-back guarantee.</p>
 
       <div class="stats-row">
         <div><div class="num">1.5B+</div><div class="lbl">Views generated</div></div>
         <div><div class="num">4.5M+</div><div class="lbl">Followers built</div></div>
         <div><div class="num">12+</div><div class="lbl">Accounts grown to 10K</div></div>
       </div>
+      <p class="stats-note">Built from work on 12+ accounts, totaling 1.5B+ views and 4.5M+ followers.</p>
     </div>
 
     <div class="viral-proof">
@@ -563,14 +630,47 @@
     </div>
     </div>
 
-    <!-- ── RESULTS ── -->
+    <!-- ── RESULTS / PROOF ──
+         PLACEHOLDERS: every [bracketed] value and "Screenshot placeholder" box below
+         must be replaced with a real student result before ads point here.
+         For the screenshot, swap the placeholder div for:
+           <div class="proof-shot"><img src="images/proof-NAME.png" alt="@handle profile showing 12.4K followers" loading="lazy"></div>
+         and remove the class="ph" spans once the values are real. -->
     <div class="before-clip">
       <div class="before-clip-title">Here's what happens when you follow it...</div>
-      <div class="results">
-        <div class="result"><div class="num">0 &rarr; 11K</div><div class="who">Joe</div><p>Zero to 11,000 followers in 1 month</p></div>
-        <div class="result"><div class="num">28K</div><div class="who">Hailey Ky</div><p>28,000 followers in 6 weeks</p></div>
+      <div class="proof-grid">
+        <figure class="proof-card">
+          <div class="proof-shot is-placeholder" role="img" aria-label="Screenshot placeholder">Screenshot placeholder</div>
+          <figcaption class="proof-body">
+            <div class="proof-who"><span class="ph">[@handle]</span></div>
+            <div class="proof-num"><span class="ph">[0]</span> &rarr; <span class="ph">[10K]</span></div>
+            <div class="proof-meta">followers in <span class="ph">[time window]</span> &middot; <span class="ph">[niche]</span></div>
+          </figcaption>
+        </figure>
+        <figure class="proof-card">
+          <div class="proof-shot is-placeholder" role="img" aria-label="Screenshot placeholder">Screenshot placeholder</div>
+          <figcaption class="proof-body">
+            <div class="proof-who"><span class="ph">[@handle]</span></div>
+            <div class="proof-num"><span class="ph">[0]</span> &rarr; <span class="ph">[10K]</span></div>
+            <div class="proof-meta">followers in <span class="ph">[time window]</span> &middot; <span class="ph">[niche]</span></div>
+          </figcaption>
+        </figure>
+        <figure class="proof-card">
+          <div class="proof-shot is-placeholder" role="img" aria-label="Screenshot placeholder">Screenshot placeholder</div>
+          <figcaption class="proof-body">
+            <div class="proof-who"><span class="ph">[@handle]</span></div>
+            <div class="proof-num"><span class="ph">[0]</span> &rarr; <span class="ph">[10K]</span></div>
+            <div class="proof-meta">followers in <span class="ph">[time window]</span> &middot; <span class="ph">[niche]</span></div>
+          </figcaption>
+        </figure>
       </div>
-      <div class="before-clip-caption">It's not luck... it's MATH</div>
+    </div>
+
+    <div class="math-line">It's not luck... it's MATH</div>
+
+    <div class="cta-block">
+      <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-results">Get Instant Access &mdash; $27</a>
+      <p class="cta-guarantee">30-day money-back guarantee.</p>
     </div>
 
     <!-- ── WHAT'S INSIDE ── -->
@@ -586,6 +686,37 @@
         <div class="rule"><div class="rule-num">07</div><div><div class="rule-name">Reading Your Numbers</div><div class="rule-desc">Diagnose any video in ten seconds, then double down on what works with the outlier rule.</div></div></div>
         <div class="rule"><div class="rule-num">08</div><div><div class="rule-name">Your Plan to 10,000</div><div class="rule-desc">Three phases with one checkpoint each, plus a daily checklist and a 30-day tracker.</div></div></div>
       </div>
+      <div class="cta-block" style="margin: 32px 0 0">
+        <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-chapters">Get Instant Access &mdash; $27</a>
+        <p class="cta-guarantee">30-day money-back guarantee.</p>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section id="faq">
+      <div class="section-label">Questions</div>
+      <div class="faq">
+        <details>
+          <summary>I've never posted. Will this work? <span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p>Yes. It's written for a brand-new account, and your first seven videos are already planned.</p>
+        </details>
+        <details>
+          <summary>I don't have hours a day. <span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p>The workflow is built so you can plan, film, edit and post in 60 minutes.</p>
+        </details>
+        <details>
+          <summary>What if it doesn't fit my niche? <span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p>You pick a lane with a follow sentence and a lane test. The system is the same; the topics are yours.</p>
+        </details>
+        <details>
+          <summary>It's only 24 pages? <span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p>That's the point. No filler: checklists, hooks, and a 30-day tracker you can use tonight.</p>
+        </details>
+        <details>
+          <summary>What if it doesn't help? <span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p>30-day money-back guarantee. Email <a href="mailto:management@notmattgraham.com">management@notmattgraham.com</a>.</p>
+        </details>
+      </div>
     </section>
 
 
@@ -595,18 +726,24 @@
       <p class="lead">
         Instant access. Read it tonight, and you'll know exactly what to post tomorrow and every day after that.
       </p>
+      <div class="guarantee">
+        <div class="guarantee-headline">30-day guarantee.</div>
+        <p>Read it, use the checklist and tracker, and if you still don't know what to post or how to fix what's not working, email <a href="mailto:management@notmattgraham.com"><strong>management@notmattgraham.com</strong></a> and I'll refund you in full. Keep the PDF.</p>
+      </div>
       <div class="buy-card">
         <div class="price-row">
           <span class="price">$27</span>
-          <span class="price-note">one-time · instant access</span>
+          <span class="price-note">$27 once. You keep it forever.</span>
         </div>
         <ul class="includes">
-          <li>The 24-page playbook</li>
-          <li>Your first seven videos, planned</li>
-          <li>8 fill-in-the-blank hooks</li>
-          <li>Daily checklist and 30-day tracker</li>
+          <li>The 24-page playbook (the math, the rules, the 3-phase plan)</li>
+          <li>Your first seven videos, already planned</li>
+          <li>8 fill-in-the-blank hooks + a 30-second script</li>
+          <li>The 60-minute daily workflow</li>
+          <li>11-point pre-post checklist and 30-day tracker</li>
         </ul>
-        <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy">I'm Ready <span class="arrow">&rarr;</span></a>
+        <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="buy-card">Get Instant Access &mdash; $27</a>
+        <p class="cta-guarantee">30-day money-back guarantee.</p>
         <div class="buy-footnote">Instant PDF download. Read it, use it, post today.</div>
       </div>
     </section>
@@ -622,12 +759,43 @@
 
 </div>
 
+<!-- ── STICKY BUY BAR (shown under 768px only, via CSS) ── -->
+<div class="sticky-buy">
+  <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="sticky-mobile">Get Instant Access &mdash; $27</a>
+  <p class="cta-guarantee">30-day money-back guarantee.</p>
+</div>
+
 <script>
+  // Buy-button click tracking. Every Stripe button has class "buy" and a
+  // data-cta location. Each click sends:
+  //   - Meta Pixel InitiateCheckout (with cta_location as a custom param)
+  //   - Mouseflow session tags "buy-click" and "buy-click-<location>", so
+  //     recordings and heatmaps can be filtered by who clicked buy, and where.
   document.querySelectorAll('.buy').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: '10K Follower Playbook', value: 27, currency: 'USD' });
+      var where = a.getAttribute('data-cta') || 'unknown';
+      if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: '10K Follower Playbook', value: 27, currency: 'USD', cta_location: where });
+      window._mfq = window._mfq || [];
+      window._mfq.push(['tag', 'buy-click']);
+      window._mfq.push(['tag', 'buy-click-' + where]);
     });
   });
+
+  // Mobile sticky bar: slide it away while an in-page buy button is already
+  // on screen, so there are never two identical buttons stacked together.
+  (function () {
+    var bar = document.querySelector('.sticky-buy');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var inline = document.querySelectorAll('main .buy');
+    var visible = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
+      });
+      bar.classList.toggle('is-hidden', visible.size > 0);
+    });
+    inline.forEach(function (el) { io.observe(el); });
+  })();
 
   // Viral carousel: don't start the scroll animation until every image in the
   // track has actually decoded. Starting it immediately (before ~34 inlined
