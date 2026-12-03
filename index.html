@@ -793,5 +793,79 @@
     });
   })();
 </script>
+
+<script>
+  // Traffic-source attribution -> Stripe client_reference_id.
+  // Resolves a source from URL params or the referrer, persists it in
+  // localStorage (so returning visitors keep their first-touch source), and
+  // stamps it onto every Stripe Payment Link as client_reference_id.
+  // Does not touch copy, Meta Pixel or Mouseflow.
+  (function () {
+    var KEY = 'playbook_src';
+
+    function sanitize(v) {
+      return (v || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200);
+    }
+
+    function fromParams() {
+      var p = new URLSearchParams(window.location.search);
+      var src = p.get('src') || p.get('utm_source');
+      if (!src) return '';
+      var campaign = p.get('utm_campaign');
+      return campaign ? src + '__' + campaign : src;
+    }
+
+    function fromReferrer() {
+      if (!document.referrer) return '';
+      var host;
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) { return ''; }
+      if (!host) return '';
+      // Ignore our own site so on-site navigation doesn't overwrite attribution.
+      if (host === 'notmattgraham.com' || host.slice(-18) === '.notmattgraham.com') return '';
+      var map = [
+        [/(^|\.)instagram\.com$/, 'ref_instagram'],
+        [/(^|\.)(youtube\.com|youtu\.be)$/, 'ref_youtube'],
+        [/(^|\.)(x\.com|twitter\.com|t\.co)$/, 'ref_x'],
+        [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, 'ref_facebook'],
+        [/(^|\.)tiktok\.com$/, 'ref_tiktok'],
+        [/(^|\.)google\./, 'ref_google']
+      ];
+      for (var i = 0; i < map.length; i++) {
+        if (map[i][0].test(host)) return map[i][1];
+      }
+      return 'ref_' + host;
+    }
+
+    // URL param wins; else an external referrer. Either one is "fresh" and
+    // overwrites the stored value. Otherwise reuse the stored value, or 'direct'.
+    var fresh = fromParams() || fromReferrer();
+    var value;
+    if (fresh) {
+      value = sanitize(fresh);
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+    } else {
+      var stored = '';
+      try { stored = localStorage.getItem(KEY) || ''; } catch (e) {}
+      value = stored || 'direct';
+    }
+
+    function stamp() {
+      var links = document.querySelectorAll('a[href*="buy.stripe.com"]');
+      for (var i = 0; i < links.length; i++) {
+        try {
+          var u = new URL(links[i].href);
+          u.searchParams.set('client_reference_id', value);
+          links[i].href = u.toString();
+        } catch (e) {}
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', stamp);
+    } else {
+      stamp();
+    }
+  })();
+</script>
 </body>
 </html>
