@@ -543,7 +543,50 @@
       .result { padding: 18px 12px; }
       .result .num { font-size: 24px; }
     }
-  </style>
+  
+  /* ===== scroll flipbook hero ===== */
+  .flip-hero { position: relative; }
+  .flip-scene { display: none; }
+  .flip-hero.is-flip { height: 178vh; }
+  .flip-hero.is-flip .flip-fallback { display: none; }
+  .flip-hero.is-flip .flip-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .flip-hero.is-flip .flip-scene { display: flex; align-items: center; justify-content: center; perspective: 2400px; perspective-origin: 50% 44%; }
+  .fb { position: relative; width: 300px; height: 388px; transform-style: preserve-3d; will-change: transform; }
+  .fb-back { position: absolute; inset: 0; border-radius: 3px 7px 7px 3px; background: linear-gradient(#e7dcc4,#d8c9a8); transform: translateZ(-15px); box-shadow: 26px 36px 42px -12px rgba(40,30,20,.3); }
+  .fb-leaf, .fb-cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; will-change: transform; border-radius: 3px 6px 6px 3px; }
+  .fb-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: inherit; overflow: hidden; background: #f4efe4; box-shadow: inset 1px 0 0 rgba(0,0,0,.05); }
+  .fb-face.back { transform: rotateY(180deg); }
+  .fb-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fb-face.blank { background: linear-gradient(135deg,#f3ecdd,#ece3d0); }
+  @media (max-width: 720px) {
+    .flip-hero.is-flip { height: auto; }
+    .flip-hero.is-flip .flip-sticky { position: static; height: auto; }
+    .flip-hero.is-flip .flip-scene { display: none; }
+    .flip-hero.is-flip .flip-fallback { display: block; }
+  }
+  /* ===== look-inside teaser ===== */
+  .peek-h { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; font-size: clamp(28px,4vw,40px); line-height: 1.05; margin: 14px 0 12px; color: var(--ink); }
+  .peek-lead { font-family: var(--body); font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 620px; margin: 0 0 36px; }
+  .peek-lead strong { color: var(--ink-soft); font-weight: 600; }
+  .peek-pages { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; align-items: start; }
+  .peek-pages .pg { position: relative; }
+  .peek-pages .shot { display: block; width: 100%; aspect-ratio: 8.5/11; object-fit: cover; border-radius: 6px; border: 1px solid var(--hairline); background: #faf8f1; box-shadow: 0 18px 40px -16px rgba(40,30,20,.3), 0 2px 8px -2px rgba(40,30,20,.12); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+  .peek-pages .pg:nth-child(1) { transform: rotate(-1.4deg); }
+  .peek-pages .pg:nth-child(3) { transform: rotate(1.4deg); }
+  .peek-pages .pg:nth-child(2) { transform: translateY(-14px) scale(1.02); z-index: 2; }
+  .peek-pages .pg:hover .shot { transform: translateY(-6px) rotate(0); box-shadow: 0 28px 54px -18px rgba(40,30,20,.4); }
+  .peek-pages .cap { font-family: var(--display); font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-top: 16px; text-align: center; }
+  .peek-pages .cap span { display: block; color: var(--ink-muted); font-weight: 400; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+  .peek-pages .pageno { position: absolute; top: 10px; right: 10px; background: rgba(13,12,10,.82); color: #f3ecde; font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: .08em; padding: 3px 8px; border-radius: 20px; z-index: 3; }
+  .peek-note { font-size: 14px; color: var(--ink-muted); margin: 0 0 4px; }
+  .peek-note strong { color: var(--ink-soft); font-weight: 600; }
+  @media (max-width: 720px) {
+    .peek-pages { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 76%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -24px; padding: 4px 24px 10px; }
+    .peek-pages .pg { scroll-snap-align: center; }
+    .peek-pages .pg:nth-child(1), .peek-pages .pg:nth-child(2), .peek-pages .pg:nth-child(3) { transform: none; }
+  }
+
+</style>
   <!-- Mouseflow: session recordings + heatmaps -->
   <script type="text/javascript">
     window._mfq = window._mfq || [];
@@ -575,13 +618,26 @@
   <!-- ── HERO ── -->
   <main>
     <div class="hero">
-      <h1>The 24-page system that takes a brand-new account to 10,000 followers.</h1>
+      <h1>Take any account to <span style="color: var(--accent);">10,000 followers</span> <span style="color: var(--accent);">without wondering how</span></h1>
     </div>
 
-    <picture>
-      <source srcset="img/playbook-mockup.webp" type="image/webp">
-      <img class="hero-mockup" src="img/playbook-mockup.png" alt="The 10K Follower Playbook" width="798" height="1030">
-    </picture>
+    <div class="flip-hero" id="flipHero">
+      <div class="flip-sticky">
+        <picture class="flip-fallback">
+          <source srcset="img/playbook-mockup.webp" type="image/webp">
+          <img class="hero-mockup" src="img/playbook-mockup.png" alt="The 10K Follower Playbook" width="900" height="1185">
+        </picture>
+        <div class="flip-scene" aria-hidden="true">
+          <div class="fb" id="fbBook">
+            <div class="fb-back"></div>
+            <div class="fb-cover" id="fbCover">
+              <div class="fb-face front"><img src="img/pages/p01.webp" alt=""></div>
+              <div class="fb-face back blank"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="hero hero-after-vsl">
       <p class="lead lead-big">
@@ -637,20 +693,18 @@
       <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
     </div>
 
-    <!-- ── WHAT'S INSIDE ── -->
+    <!-- ── LOOK INSIDE ── -->
     <section>
-      <div class="section-label">What's inside</div>
-      <div class="rules-list">
-        <div class="rule"><div class="rule-num">01</div><div><div class="rule-name">The Math Behind 10K</div><div class="rule-desc">The three numbers every follower comes from, why volume beats luck, and the five rules everything else sits on.</div></div></div>
-        <div class="rule"><div class="rule-num">02</div><div><div class="rule-name">Your Lane and Your Profile</div><div class="rule-desc">Your follow sentence, the lane test, adjacent interests, and the pinned intro post that turns profile visits into follows.</div></div></div>
-        <div class="rule"><div class="rule-num">03</div><div><div class="rule-name">Your Setlist and First Seven Videos</div><div class="rule-desc">Three pillars you rotate every week, plus your first week of videos already planned.</div></div></div>
-        <div class="rule"><div class="rule-num">04</div><div><div class="rule-name">Hooks That Stop the Scroll</div><div class="rule-desc">Eight fill-in-the-blank hooks and a full 30-second script broken down from hook to payoff.</div></div></div>
-        <div class="rule"><div class="rule-num">05</div><div><div class="rule-name">The 60-Minute Daily Workflow</div><div class="rule-desc">Plan, film, edit, and post in an hour, so you can actually keep it up.</div></div></div>
-        <div class="rule"><div class="rule-num">06</div><div><div class="rule-name">Turning Views Into Follows</div><div class="rule-desc">Why people watch but don't follow, and the four triggers that give them a reason to.</div></div></div>
-        <div class="rule"><div class="rule-num">07</div><div><div class="rule-name">Reading Your Numbers</div><div class="rule-desc">Diagnose any video in ten seconds, then double down on what works with the outlier rule.</div></div></div>
-        <div class="rule"><div class="rule-num">08</div><div><div class="rule-name">Your Plan to 10,000</div><div class="rule-desc">Three phases with one checkpoint each, plus a daily checklist and a 30-day tracker.</div></div></div>
+      <div class="section-label">A real look inside</div>
+      <h2 class="peek-h">See the actual pages.</h2>
+      <p class="peek-lead">This isn't a 3-page PDF with a nice cover. It's <strong>24 pages of the real system</strong> &mdash; the math, the hooks, the daily workflow, the plan to 10,000. Here's a taste.</p>
+      <div class="peek-pages">
+        <div class="pg"><span class="pageno">p.2</span><img class="shot" src="img/pages/p02.webp" alt="How 10,000 followers actually happens" loading="lazy"><div class="cap">The math behind 10K<span>Why it's not luck</span></div></div>
+        <div class="pg"><span class="pageno">p.4</span><img class="shot" src="img/pages/p04.webp" alt="Skill and hit rate" loading="lazy"><div class="cap">Skill &amp; hit rate<span>How fast you grow</span></div></div>
+        <div class="pg"><span class="pageno">p.15</span><img class="shot" src="img/pages/p15.webp" alt="Win the first three seconds" loading="lazy"><div class="cap">Win the first 3 seconds<span>Hooks that convert</span></div></div>
       </div>
-      <div class="cta-block" style="margin: 32px 0 0">
+      <div class="cta-block" style="margin: 36px 0 0; text-align: center;">
+        <p class="peek-note"><strong>24 pages. Zero filler.</strong> Checklists, hooks, scripts, and a 30-day tracker you can use tonight.</p>
         <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-chapters">Get Instant Access &mdash; $27</a>
         <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
       </div>
@@ -866,6 +920,49 @@
       stamp();
     }
   })();
+</script>
+<script>
+(function(){
+  var hero=document.getElementById('flipHero');
+  if(!hero) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || window.innerWidth<=720) return;
+  var book=document.getElementById('fbBook'), cover=document.getElementById('fbCover');
+  var PAGES=['s02','s04','s05','s08','s09','s12','s15','s16','s18','s20','s22','s24'];
+  var N=PAGES.length, leaves=[];
+  for(var i=0;i<N;i++){
+    var leaf=document.createElement('div'); leaf.className='fb-leaf';
+    var z=10 - i*(26/(N-1)); leaf.style.transform='translateZ('+z+'px)'; leaf.dataset.z=z;
+    leaf.innerHTML='<div class="fb-face front"><img src="img/pages/'+PAGES[i]+'.webp" alt=""></div><div class="fb-face back blank"></div>';
+    book.insertBefore(leaf, cover); leaves.push(leaf);
+  }
+  hero.classList.add('is-flip');
+  var frontZ=14, TURN=158;
+  function clamp(x,a,b){return x<a?a:x>b?b:x;}
+  function sm(x){x=clamp(x,0,1);return x*x*(3-2*x);}
+  var FS=0.22, FE=0.99, SPAN=0.14, step=(FE-FS-SPAN)/(N-1);
+  function render(u){
+    var co=sm(u/0.22);
+    cover.style.transform='translateZ('+frontZ+'px) rotateY('+(-TURN*co)+'deg)';
+    book.style.transform='rotateX(8deg) rotateY(-24deg)';
+    for(var i=0;i<N;i++){
+      var s=FS+i*step, a=sm((u-s)/SPAN), z=parseFloat(leaves[i].dataset.z);
+      leaves[i].style.transform='translateZ('+z+'px) rotateY('+(-TURN*a)+'deg)';
+      leaves[i].style.zIndex=a<=0.004?(30-i):a>=0.996?(50+i):120;
+    }
+  }
+  var ticking=false;
+  function onScroll(){
+    var r=hero.getBoundingClientRect(), vh=window.innerHeight, total=hero.offsetHeight-vh;
+    if(total<=0){render(0);return;}
+    var p=clamp((-r.top)/total,0,1);
+    var u=p<0.5?(p/0.5):(1-(p-0.5)/0.5);
+    render(u);
+  }
+  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(function(){onScroll();ticking=false;});ticking=true;}},{passive:true});
+  window.addEventListener('resize',onScroll);
+  render(0); onScroll();
+})();
 </script>
 </body>
 </html>
