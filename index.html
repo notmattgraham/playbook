@@ -548,14 +548,26 @@
       .result .num { font-size: 24px; }
     }
   
-  /* ===== need-help (small, unobtrusive) ===== */
-  .help { max-width: 440px; margin: 0 auto 30px; }
-  .help > summary { list-style: none; cursor: pointer; text-align: center; font-size: 13px;
-    color: var(--ink-muted); padding: 6px 4px; transition: color .2s; }
-  .help > summary::-webkit-details-marker { display: none; }
-  .help > summary:hover { color: var(--ink-soft); }
-  .help > summary b { color: var(--ink-soft); font-weight: 600; }
-  .help[open] > summary { margin-bottom: 14px; }
+  /* ===== need-help (small link -> modal) ===== */
+  .help-line { text-align: center; font-size: 13px; color: var(--ink-muted); margin: 0 auto 22px; }
+  .help-link { background: none; border: none; padding: 0; margin: 0; cursor: pointer;
+    font: inherit; color: var(--ink-soft); font-weight: 600; text-decoration: underline;
+    text-underline-offset: 2px; transition: color .2s; }
+  .help-link:hover { color: var(--accent); }
+  .help-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center;
+    justify-content: center; padding: 20px; }
+  .help-modal.is-open { display: flex; }
+  .help-backdrop { position: absolute; inset: 0; background: rgba(13,12,10,.55);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .help-dialog { position: relative; z-index: 1; background: var(--bg); border: 1px solid var(--hairline);
+    border-radius: 16px; max-width: 440px; width: 100%; padding: 30px 28px 28px;
+    box-shadow: 0 30px 70px -20px rgba(13,12,10,.5); }
+  .help-close { position: absolute; top: 12px; right: 14px; background: none; border: none;
+    font-size: 24px; line-height: 1; color: var(--ink-muted); cursor: pointer; padding: 4px; transition: color .2s; }
+  .help-close:hover { color: var(--ink); }
+  .help-dialog h3 { font-family: var(--display); font-size: 22px; font-weight: 700;
+    letter-spacing: -.01em; margin: 0 0 6px; color: var(--ink); }
+  .help-sub { font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 0 0 18px; }
   .help-form { display: flex; flex-direction: column; gap: 10px; text-align: left; }
   .help-form input, .help-form textarea { font-family: var(--body); font-size: 14px; color: var(--ink);
     background: var(--bg-card); border: 1px solid var(--hairline); border-radius: 8px; padding: 11px 13px; width: 100%; }
@@ -761,18 +773,7 @@
 
   <!-- ── FOOTER ── -->
   <footer>
-    <details class="help">
-      <summary><b>Need help?</b> Have a question before you buy — send a note.</summary>
-      <form class="help-form" id="help-form" novalidate>
-        <input name="name" type="text" placeholder="Your name" autocomplete="name">
-        <input name="email" type="email" placeholder="Your email" autocomplete="email">
-        <textarea name="message" placeholder="Your question"></textarea>
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="help-err" id="help-err" role="alert"></p>
-        <button type="submit" class="help-send" id="help-send">Send</button>
-      </form>
-      <div class="help-done" id="help-done" hidden>Thanks &mdash; we'll get back to you by email.</div>
-    </details>
+    <p class="help-line">Need help? <button type="button" class="help-link" id="help-open">Click here</button></p>
     <div class="footer-meta">
       &copy; 2026 Matt Graham<br>
       <a href="mailto:admin@notmattgraham.com">admin@notmattgraham.com</a>
@@ -926,9 +927,50 @@
   })();
 </script>
 
+<!-- ── NEED-HELP MODAL ── -->
+<div class="help-modal" id="help-modal" aria-hidden="true">
+  <div class="help-backdrop" data-help-close></div>
+  <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <button type="button" class="help-close" id="help-close" aria-label="Close" data-help-close>&times;</button>
+    <h3 id="help-title">Need help?</h3>
+    <p class="help-sub">Have a question before you buy? Send a note and we'll get back to you by email.</p>
+    <form class="help-form" id="help-form" novalidate>
+      <input name="name" type="text" placeholder="Your name" autocomplete="name">
+      <input name="email" type="email" placeholder="Your email" autocomplete="email">
+      <textarea name="message" placeholder="Your question"></textarea>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="help-err" id="help-err" role="alert"></p>
+      <button type="submit" class="help-send" id="help-send">Send</button>
+    </form>
+    <div class="help-done" id="help-done" hidden>Thanks &mdash; we'll get back to you by email.</div>
+  </div>
+</div>
+
 <script>
   (function () {
-    // Help messages are emailed to admin@notmattgraham.com via FormSubmit (free, no account).
+    var modal = document.getElementById('help-modal');
+    var openBtn = document.getElementById('help-open');
+    if (!modal || !openBtn) return;
+    var lastFocus = null;
+    function openModal() {
+      lastFocus = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      var first = modal.querySelector('input, textarea, button');
+      if (first) first.focus();
+    }
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    openBtn.addEventListener('click', openModal);
+    modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-help-close')) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+
+    // ---- form submit -> FormSubmit (admin@notmattgraham.com) ----
     // The FIRST submission triggers a one-time activation email to admin@ — click it once to turn delivery on.
     var ENDPOINT = 'https://formsubmit.co/ajax/admin@notmattgraham.com';
     var form = document.getElementById('help-form');
