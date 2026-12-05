@@ -548,6 +548,27 @@
       .result .num { font-size: 24px; }
     }
   
+  /* ===== need-help (small, unobtrusive) ===== */
+  .help { max-width: 440px; margin: 0 auto 30px; }
+  .help > summary { list-style: none; cursor: pointer; text-align: center; font-size: 13px;
+    color: var(--ink-muted); padding: 6px 4px; transition: color .2s; }
+  .help > summary::-webkit-details-marker { display: none; }
+  .help > summary:hover { color: var(--ink-soft); }
+  .help > summary b { color: var(--ink-soft); font-weight: 600; }
+  .help[open] > summary { margin-bottom: 14px; }
+  .help-form { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .help-form input, .help-form textarea { font-family: var(--body); font-size: 14px; color: var(--ink);
+    background: var(--bg-card); border: 1px solid var(--hairline); border-radius: 8px; padding: 11px 13px; width: 100%; }
+  .help-form textarea { min-height: 82px; resize: vertical; }
+  .help-form input:focus, .help-form textarea:focus { outline: none; border-color: var(--ink-muted); }
+  .help-form [aria-invalid] { border-color: var(--accent); }
+  .help-send { align-self: center; background: var(--ink); color: var(--bg); border: none; border-radius: 999px;
+    font-family: var(--display); font-weight: 600; font-size: 14px; padding: 10px 26px; cursor: pointer; transition: opacity .2s; }
+  .help-send:hover { opacity: .88; }
+  .help-send:disabled { opacity: .5; cursor: default; }
+  .help-err { color: var(--accent); font-size: 12.5px; margin: 0; text-align: center; }
+  .help-done { text-align: center; font-size: 13px; color: var(--ink-soft); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   /* ===== look-inside teaser ===== */
   .peek-h { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; font-size: clamp(28px,4vw,40px); line-height: 1.05; margin: 14px 0 12px; color: var(--ink); }
   .peek-lead { font-family: var(--body); font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 620px; margin: 0 0 36px; }
@@ -740,6 +761,18 @@
 
   <!-- ── FOOTER ── -->
   <footer>
+    <details class="help">
+      <summary><b>Need help?</b> Have a question before you buy — send a note.</summary>
+      <form class="help-form" id="help-form" novalidate>
+        <input name="name" type="text" placeholder="Your name" autocomplete="name">
+        <input name="email" type="email" placeholder="Your email" autocomplete="email">
+        <textarea name="message" placeholder="Your question"></textarea>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="help-err" id="help-err" role="alert"></p>
+        <button type="submit" class="help-send" id="help-send">Send</button>
+      </form>
+      <div class="help-done" id="help-done" hidden>Thanks &mdash; we'll get back to you by email.</div>
+    </details>
     <div class="footer-meta">
       &copy; 2026 Matt Graham<br>
       <a href="mailto:admin@notmattgraham.com">admin@notmattgraham.com</a>
@@ -893,5 +926,50 @@
   })();
 </script>
 
+<script>
+  (function () {
+    // Help messages are emailed to admin@notmattgraham.com via FormSubmit (free, no account).
+    // The FIRST submission triggers a one-time activation email to admin@ — click it once to turn delivery on.
+    var ENDPOINT = 'https://formsubmit.co/ajax/admin@notmattgraham.com';
+    var form = document.getElementById('help-form');
+    if (!form) return;
+    var err = document.getElementById('help-err');
+    var btn = document.getElementById('help-send');
+    function fail(el, msg) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg; el.focus(); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.textContent = '';
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      var f = form.elements;
+      if (!f.name.value.trim()) return fail(f.name, 'Add your name.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return fail(f.email, 'That email doesn\'t look right.');
+      if (!f.message.value.trim()) return fail(f.message, 'Add your question.');
+      if (f._honey.value) return;
+      btn.disabled = true;
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Playbook question: ' + f.name.value.trim(),
+          _template: 'table',
+          _replyto: f.email.value.trim(),
+          Name: f.name.value.trim(),
+          Email: f.email.value.trim(),
+          Message: f.message.value.trim()
+        })
+      })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
+        .then(function (r) {
+          if (!r.ok || String(r.j.success) === 'false') throw new Error();
+          form.hidden = true;
+          document.getElementById('help-done').hidden = false;
+        })
+        .catch(function () {
+          btn.disabled = false;
+          err.textContent = 'Could not send. Try again, or email admin@notmattgraham.com.';
+        });
+    });
+  })();
+</script>
 </body>
 </html>
