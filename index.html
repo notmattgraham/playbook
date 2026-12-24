@@ -603,6 +603,31 @@
     .peek-pages .pg:nth-child(1), .peek-pages .pg:nth-child(2), .peek-pages .pg:nth-child(3) { transform: none; }
   }
 
+  /* ── CHRISTMAS SALE (ends 2026-12-25 15:45 ET; sale.js block at the end of <body> turns it on and off) ── */
+  html.xmas { --accent: #c4122f; --pine: #17603a; --gold: #d4a017; }
+  html.xmas body { background: radial-gradient(ellipse at top, #fff5f3 0%, var(--bg) 55%); }
+  .xbar { display: none; }
+  html.xmas .xbar { display: flex; position: sticky; top: 0; z-index: 60; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 11px 16px; color: #fff; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: -0.01em; text-align: center;
+    background: repeating-linear-gradient(135deg, #c4122f 0 22px, #b00f29 22px 44px); box-shadow: 0 2px 0 var(--pine); }
+  .xbar .xt { font-variant-numeric: tabular-nums; background: rgba(0,0,0,.22); padding: 4px 10px; border-radius: 999px; }
+  html.xmas .hero h1::before { content: "Christmas Sale"; display: block; width: max-content; margin: 0 auto 18px; padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--pine); }
+  html.xmas .hero-cta { background: var(--accent); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--pine); }
+  html.xmas .buy-card { border: 2px solid var(--pine); box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--accent); position: relative; }
+  html.xmas .buy-card::before { content: "Sale ends Dec 25, 3:45 PM ET"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: var(--accent); color: #fff; font-family: var(--display); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+  .was { display: none; }
+  html.xmas .was { display: inline; color: var(--ink-faint); text-decoration: line-through; font-weight: 500; margin-right: 10px; font-size: .62em; }
+  html.xmas .xcount { display: block; margin-top: 10px; font-family: var(--display); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .xcount { display: none; }
+  .snow { display: none; }
+  html.xmas .snow { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .snow i { position: absolute; top: -12px; width: 7px; height: 7px; border-radius: 50%; background: #b9d3e8; box-shadow: 0 0 4px rgba(90,130,170,.6);
+    animation: fall linear infinite; opacity: .9; }
+  @keyframes fall { to { transform: translate3d(30px, 105vh, 0); } }
+  @media (prefers-reduced-motion: reduce) { html.xmas .snow { display: none; } }
+
 </style>
   <!-- Mouseflow: session recordings + heatmaps -->
   <script type="text/javascript">
@@ -617,6 +642,7 @@
 
   <!-- Meta Pixel -->
   <script>
+    window.PB_PRICE = Date.now() < Date.parse('2026-12-25T15:45:00-05:00') ? 12.25 : 27;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -624,11 +650,13 @@
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '2145380016388615');
     fbq('track', 'PageView');
-    fbq('track', 'ViewContent', { content_name: '10K Follower Playbook', value: 27, currency: 'USD' });
+    fbq('track', 'ViewContent', { content_name: '10K Follower Playbook', value: (window.PB_PRICE || 27), currency: 'USD' });
   </script>
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2145380016388615&ev=PageView&noscript=1" /></noscript>
 </head>
 <body>
+<div class="xbar"><span>Christmas Sale: the 10K Playbook for <b>$12.25</b> (normally $27)</span><span class="xt" data-xt>ends soon</span></div>
+<div class="snow" aria-hidden="true"></div>
 
 <div class="container">
 
@@ -647,7 +675,7 @@
       <p class="lead lead-big">
         A <strong>24-page</strong> playbook, zero filler, with the exact system for taking a brand new account from zero to <strong>10,000 followers</strong>.
       </p>
-      <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="hero">Get Instant Access &mdash; $27</a>
+      <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="hero">Get Instant Access &mdash; <span data-price>$27</span></a>
       <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
 
       <div class="stats-row">
@@ -693,7 +721,7 @@
     <div class="math-line">It's not luck... it's MATH</div>
 
     <div class="cta-block">
-      <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-results">Get Instant Access &mdash; $27</a>
+      <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-results">Get Instant Access &mdash; <span data-price>$27</span></a>
       <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
     </div>
 
@@ -709,7 +737,7 @@
       </div>
       <div class="cta-block" style="margin: 36px 0 0; text-align: center;">
         <p class="peek-note"><strong>24 pages. Zero filler.</strong> Checklists, hooks, scripts, and a 30-day tracker you can use tonight.</p>
-        <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-chapters">Get Instant Access &mdash; $27</a>
+        <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-chapters">Get Instant Access &mdash; <span data-price>$27</span></a>
         <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
       </div>
     </section>
@@ -754,8 +782,8 @@
       </div>
       <div class="buy-card">
         <div class="price-row">
-          <span class="price">$27</span>
-          <span class="price-note">$27 once. You keep it forever.</span>
+          <span class="price"><span class="was">$27</span><span data-price>$27</span></span>
+          <span class="price-note"><span data-note>$27 once.</span> You keep it forever.<span class="xcount" data-xt></span></span>
         </div>
         <ul class="includes">
           <li>The 24-page playbook (the math, the rules, the 3-phase plan)</li>
@@ -764,7 +792,7 @@
           <li>The 60-minute daily workflow</li>
           <li>11-point pre-post checklist and 30-day tracker</li>
         </ul>
-        <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="buy-card">Get Instant Access &mdash; $27</a>
+        <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="buy-card">Get Instant Access &mdash; <span data-price>$27</span></a>
         <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
         <div class="buy-footnote">Instant PDF download. Read it, use it, post today.</div>
       </div>
@@ -782,11 +810,41 @@
 
 </div>
 
+
 <!-- ── STICKY BUY BAR (shown under 768px only, via CSS) ── -->
 <div class="sticky-buy">
-  <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="sticky-mobile">Get Instant Access &mdash; $27</a>
+  <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="sticky-mobile">Get Instant Access &mdash; <span data-price>$27</span></a>
   <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
 </div>
+
+<script>
+  // Christmas sale: $12.25 until Dec 25 2026 3:45 PM ET, then the normal page and price come back by themselves.
+  (function () {
+    var END = Date.parse('2026-12-25T15:45:00-05:00');
+    if (Date.now() >= END) return;
+    window.PB_PRICE = 12.25;
+    document.documentElement.classList.add('xmas');
+    document.querySelectorAll('[data-price]').forEach(function (e) { e.textContent = '$12.25'; });
+    document.querySelectorAll('[data-note]').forEach(function (e) { e.textContent = '$12.25 once, normally $27.'; });
+    var snow = document.querySelector('.snow');
+    for (var i = 0; i < 36; i++) {
+      var f = document.createElement('i'), z = 3 + Math.random() * 6;
+      f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + z + 'px;height:' + z + 'px;animation-duration:' + (7 + Math.random() * 9) + 's;animation-delay:-' + (Math.random() * 16) + 's';
+      snow.appendChild(f);
+    }
+    var els = document.querySelectorAll('[data-xt]');
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var left = END - Date.now();
+      if (left <= 0) { location.reload(); return; }
+      var s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      var t = 'Ends in ' + (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s % 60);
+      els.forEach(function (e) { e.textContent = t; });
+      setTimeout(tick, 1000 - Date.now() % 1000);
+    }
+    tick();
+  })();
+</script>
 
 <script>
   // Buy-button click tracking. Every Stripe button has class "buy" and a
@@ -797,7 +855,7 @@
   document.querySelectorAll('.buy').forEach(function (a) {
     a.addEventListener('click', function () {
       var where = a.getAttribute('data-cta') || 'unknown';
-      if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: '10K Follower Playbook', value: 27, currency: 'USD', cta_location: where });
+      if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: '10K Follower Playbook', value: (window.PB_PRICE || 27), currency: 'USD', cta_location: where });
       window._mfq = window._mfq || [];
       window._mfq.push(['tag', 'buy-click']);
       window._mfq.push(['tag', 'buy-click-' + where]);
