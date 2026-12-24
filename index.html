@@ -607,10 +607,11 @@
   html.xmas { --accent: #c4122f; --pine: #17603a; --gold: #d4a017; }
   html.xmas body { background: radial-gradient(ellipse at top, #fff5f3 0%, var(--bg) 55%); }
   .xbar { display: none; }
-  html.xmas .xbar { display: flex; position: sticky; top: 0; z-index: 60; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
-    padding: 11px 16px; color: #fff; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: -0.01em; text-align: center;
+  html.xmas .xbar { display: flex; position: sticky; top: 0; z-index: 60; justify-content: center; align-items: center; gap: 10px; white-space: nowrap;
+    padding: 7px 12px; color: #fff; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
     background: repeating-linear-gradient(135deg, #c4122f 0 22px, #b00f29 22px 44px); box-shadow: 0 2px 0 var(--pine); }
-  .xbar .xt { font-variant-numeric: tabular-nums; background: rgba(0,0,0,.22); padding: 4px 10px; border-radius: 999px; }
+  @media (max-width: 420px) { html.xmas .xbar { font-size: 12px; gap: 7px; padding: 7px 8px; } .xbar .xcode { padding: 1px 5px; } }
+  .xbar .xt { font-variant-numeric: tabular-nums; background: rgba(0,0,0,.22); padding: 2px 8px; border-radius: 999px; }
   html.xmas .hero h1::before { content: "Christmas Sale"; display: block; width: max-content; margin: 0 auto 18px; padding: 6px 14px; border-radius: 999px;
     font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--pine); }
   html.xmas .hero-cta { background: var(--accent); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--pine); }
@@ -659,7 +660,7 @@
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2145380016388615&ev=PageView&noscript=1" /></noscript>
 </head>
 <body>
-<div class="xbar"><span>Christmas Sale: the 10K Playbook for <b>$12.25</b> (normally $27). Use code <b class="xcode">XMAS</b> at checkout.</span><span class="xt" data-xt>ends soon</span></div>
+<div class="xbar"><span>Christmas Sale: use code <b class="xcode">XMAS</b> at checkout</span><span class="xt" data-xs></span></div>
 <div class="snow" aria-hidden="true"></div>
 
 <div class="container">
@@ -849,6 +850,7 @@
       var s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
       var t = 'Ends in ' + (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s % 60);
       els.forEach(function (e) { e.textContent = t; });
+      document.querySelectorAll('[data-xs]').forEach(function (e) { e.textContent = t.replace('Ends in ', ''); });
       setTimeout(tick, 1000 - Date.now() % 1000);
     }
     tick();
