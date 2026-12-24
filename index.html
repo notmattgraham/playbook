@@ -621,6 +621,10 @@
   html.xmas .was { display: inline; color: var(--ink-faint); text-decoration: line-through; font-weight: 500; margin-right: 10px; font-size: .62em; }
   html.xmas .xcount { display: block; margin-top: 10px; font-family: var(--display); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
   .xcount { display: none; }
+  .xuse { display: none; }
+  html.xmas .xuse { display: block; margin-top: 10px; font-family: var(--display); font-size: 14px; color: var(--pine); }
+  html.xmas .xuse b, .xcode { letter-spacing: .06em; padding: 2px 8px; border: 1.5px dashed currentColor; border-radius: 6px; }
+  html.xmas .sticky-buy .xuse { margin-top: 4px; font-size: 12px; }
   .snow { display: none; }
   html.xmas .snow { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
   .snow i { position: absolute; top: -12px; width: 7px; height: 7px; border-radius: 50%; background: #b9d3e8; box-shadow: 0 0 4px rgba(90,130,170,.6);
@@ -655,7 +659,7 @@
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2145380016388615&ev=PageView&noscript=1" /></noscript>
 </head>
 <body>
-<div class="xbar"><span>Christmas Sale: the 10K Playbook for <b>$12.25</b> (normally $27)</span><span class="xt" data-xt>ends soon</span></div>
+<div class="xbar"><span>Christmas Sale: the 10K Playbook for <b>$12.25</b> (normally $27). Use code <b class="xcode">XMAS</b> at checkout.</span><span class="xt" data-xt>ends soon</span></div>
 <div class="snow" aria-hidden="true"></div>
 
 <div class="container">
@@ -676,6 +680,7 @@
         A <strong>24-page</strong> playbook, zero filler, with the exact system for taking a brand new account from zero to <strong>10,000 followers</strong>.
       </p>
       <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="hero">Get Instant Access &mdash; <span data-price>$27</span></a>
+      <p class="xuse">Use code <b>XMAS</b> at checkout</p>
       <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
 
       <div class="stats-row">
@@ -722,6 +727,7 @@
 
     <div class="cta-block">
       <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-results">Get Instant Access &mdash; <span data-price>$27</span></a>
+      <p class="xuse">Use code <b>XMAS</b> at checkout</p>
       <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
     </div>
 
@@ -738,6 +744,7 @@
       <div class="cta-block" style="margin: 36px 0 0; text-align: center;">
         <p class="peek-note"><strong>24 pages. Zero filler.</strong> Checklists, hooks, scripts, and a 30-day tracker you can use tonight.</p>
         <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="after-chapters">Get Instant Access &mdash; <span data-price>$27</span></a>
+      <p class="xuse">Use code <b>XMAS</b> at checkout</p>
         <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
       </div>
     </section>
@@ -793,6 +800,7 @@
           <li>11-point pre-post checklist and 30-day tracker</li>
         </ul>
         <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="buy-card">Get Instant Access &mdash; <span data-price>$27</span></a>
+      <p class="xuse">Use code <b>XMAS</b> at checkout</p>
         <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
         <div class="buy-footnote">Instant PDF download. Read it, use it, post today.</div>
       </div>
@@ -814,6 +822,7 @@
 <!-- ── STICKY BUY BAR (shown under 768px only, via CSS) ── -->
 <div class="sticky-buy">
   <a href="https://buy.stripe.com/8x27sLgOZdsmeGr8d877O08" class="hero-cta buy" data-cta="sticky-mobile">Get Instant Access &mdash; <span data-price>$27</span></a>
+      <p class="xuse">Use code <b>XMAS</b> at checkout</p>
   <p class="cta-guarantee">Do-the-work guarantee: post 30 days, no growth, full refund.</p>
 </div>
 
